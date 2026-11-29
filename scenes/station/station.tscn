@@ -10,6 +10,38 @@ radius = 5000.0
 radius = 5000.0
 height = 10000.0
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s6h3s"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_2tl6a"]
+material = SubResource("StandardMaterial3D_s6h3s")
+size = Vector2(800, 2000)
+
+[sub_resource type="Gradient" id="Gradient_5a57x"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.23921569, 0.23921569, 0.23921569, 1, 0.507109, 0.507109, 0.507109, 1, 0.23921569, 0.23921569, 0.23921569, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kphry"]
+gradient = SubResource("Gradient_5a57x")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2tl6a"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_2m7xh"]
+material = SubResource("StandardMaterial3D_2tl6a")
+size = Vector2(1600, 3200)
+
+[sub_resource type="Gradient" id="Gradient_sc7vk"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.23921569, 0.23921569, 0.23921569, 1, 0.507109, 0.507109, 0.507109, 1, 0.23921569, 0.23921569, 0.23921569, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_s6h3s"]
+gradient = SubResource("Gradient_sc7vk")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5a57x"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_kphry"]
+material = SubResource("StandardMaterial3D_5a57x")
+size = Vector2(600, 9100)
+
 [node name="Station" type="RigidBody2D" unique_id=900675082]
 mass = 1000000.0
 gravity_scale = 0.0
@@ -24,6 +56,7 @@ visible = false
 mesh = SubResource("SphereMesh_2m7xh")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=258063892]
+visible = false
 scale = Vector2(52.796875, 52.796875)
 texture = ExtResource("1_fwkoa")
 
@@ -32,3 +65,91 @@ visible = false
 position = Vector2(-30.999998, 525.99994)
 scale = Vector2(15.732998, 15.732998)
 texture = ExtResource("2_s6h3s")
+
+[node name="SmallConnectors" type="Node2D" parent="." unique_id=755288507]
+modulate = Color(0.8084828, 0.9052494, 0.90577734, 1)
+
+[node name="MeshInstance2D6" type="MeshInstance2D" parent="SmallConnectors" unique_id=1276576518]
+position = Vector2(-3500, -2000)
+rotation = -2.6179938
+mesh = SubResource("QuadMesh_2tl6a")
+texture = SubResource("GradientTexture2D_kphry")
+
+[node name="MeshInstance2D7" type="MeshInstance2D" parent="SmallConnectors" unique_id=1843016544]
+position = Vector2(-2000, -3500)
+rotation = -2.0943952
+mesh = SubResource("QuadMesh_2tl6a")
+texture = SubResource("GradientTexture2D_kphry")
+
+[node name="MeshInstance2D8" type="MeshInstance2D" parent="SmallConnectors" unique_id=2007758524]
+position = Vector2(2000, -3500)
+rotation = -1.0471976
+mesh = SubResource("QuadMesh_2tl6a")
+texture = SubResource("GradientTexture2D_kphry")
+
+[node name="MeshInstance2D9" type="MeshInstance2D" parent="SmallConnectors" unique_id=1943366373]
+position = Vector2(3500, -2000)
+rotation = -0.5235988
+mesh = SubResource("QuadMesh_2tl6a")
+texture = SubResource("GradientTexture2D_kphry")
+
+[node name="MeshInstance2D10" type="MeshInstance2D" parent="SmallConnectors" unique_id=1207922640]
+position = Vector2(-3500, 2000)
+rotation = -0.5235988
+mesh = SubResource("QuadMesh_2tl6a")
+texture = SubResource("GradientTexture2D_kphry")
+
+[node name="MeshInstance2D11" type="MeshInstance2D" parent="SmallConnectors" unique_id=8652331]
+position = Vector2(-2000, 3500)
+rotation = 2.0943952
+mesh = SubResource("QuadMesh_2tl6a")
+texture = SubResource("GradientTexture2D_kphry")
+
+[node name="MeshInstance2D12" type="MeshInstance2D" parent="SmallConnectors" unique_id=1564415063]
+position = Vector2(2000, 3500)
+rotation = 1.0471976
+mesh = SubResource("QuadMesh_2tl6a")
+texture = SubResource("GradientTexture2D_kphry")
+
+[node name="MeshInstance2D13" type="MeshInstance2D" parent="SmallConnectors" unique_id=1467239424]
+position = Vector2(3500, 2000)
+rotation = 0.5235988
+mesh = SubResource("QuadMesh_2tl6a")
+texture = SubResource("GradientTexture2D_kphry")
+
+[node name="BigConnectors" type="Node2D" parent="." unique_id=793113917]
+modulate = Color(0.5538, 0.6657433, 0.71, 1)
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="BigConnectors" unique_id=1846932817]
+position = Vector2(-4000, 0)
+mesh = SubResource("QuadMesh_2m7xh")
+texture = SubResource("GradientTexture2D_s6h3s")
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="BigConnectors" unique_id=1666351873]
+position = Vector2(4000, 0)
+mesh = SubResource("QuadMesh_2m7xh")
+texture = SubResource("GradientTexture2D_s6h3s")
+
+[node name="MeshInstance2D4" type="MeshInstance2D" parent="BigConnectors" unique_id=243280714]
+position = Vector2(0, 4000)
+rotation = -1.5707964
+mesh = SubResource("QuadMesh_2m7xh")
+texture = SubResource("GradientTexture2D_s6h3s")
+
+[node name="MeshInstance2D5" type="MeshInstance2D" parent="BigConnectors" unique_id=1789412947]
+position = Vector2(0, -4000)
+rotation = -1.5707964
+mesh = SubResource("QuadMesh_2m7xh")
+texture = SubResource("GradientTexture2D_s6h3s")
+
+[node name="MeshInstance2D6" type="MeshInstance2D" parent="." unique_id=874485997]
+modulate = Color(0.64, 0.64, 0.64, 1)
+rotation = -0.7964077
+mesh = SubResource("QuadMesh_kphry")
+texture = SubResource("GradientTexture2D_s6h3s")
+
+[node name="MeshInstance2D7" type="MeshInstance2D" parent="." unique_id=1073636747]
+modulate = Color(0.64, 0.64, 0.64, 1)
+rotation = -2.3561945
+mesh = SubResource("QuadMesh_kphry")
+texture = SubResource("GradientTexture2D_s6h3s")

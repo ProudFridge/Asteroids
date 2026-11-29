@@ -28,6 +28,7 @@ func _ready() -> void:
 	instantiate_asteroids_in_area(asteroid_num, area_radius, instantiation_location, 10000)
 	#instantiate_asteroids_in_grid(Vector2(30, 30), Vector2(256, 256), instantiation_location)
 
+
 ## Instantiates asteroids in a specified area
 func instantiate_asteroids_in_area(asteroid_amount: int, area_radius: float, location: Vector2, exclusion_zone_radius: float) -> void:
 	for i: int in asteroid_amount:
@@ -78,7 +79,6 @@ func instantiate_asteroid(position: Vector2, velocity: Vector2 = Vector2.ZERO) -
 	asteroid_instances.append(asteroid_instance)
 	
 	asteroid_added.emit()
-	add_child(asteroid_instance)
 	
 	return asteroid_instance
 
