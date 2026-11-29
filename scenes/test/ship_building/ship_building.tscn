@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://be4uf3ydpccdf"]
+
+[ext_resource type="Script" uid="uid://fnel183058r4" path="res://scenes/test/ship_building/ship_building.gd" id="1_ckb7y"]
+[ext_resource type="Texture2D" uid="uid://m1i8316lq872" path="res://assets/sprites/ship/ship_thruster.png" id="2_vh2gf"]
+
+[node name="ShipBuilding" type="Node2D" unique_id=1561526999]
+script = ExtResource("1_ckb7y")
+texture = ExtResource("2_vh2gf")
+grid_size = Vector2(50, 50)

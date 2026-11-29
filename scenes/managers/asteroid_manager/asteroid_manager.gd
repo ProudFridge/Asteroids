@@ -2,7 +2,7 @@ extends Node
 class_name AsteroidManager
 ## Generates asteroid field, keeps track of current asteroids
 
-const ASTEROID: Resource = preload("res://scenes/asteroid/asteroid.tscn")
+const ASTEROID: Resource = preload("uid://bfp0qfjxvgdby")
 const FUEL_SHARD: Resource = preload("uid://bf7lvmej1g1g0")
 const MATTER_SHARD: Resource = preload("uid://crjxi3170t00j")
 
@@ -60,7 +60,7 @@ func instantiate_asteroid(position: Vector2, velocity: Vector2 = Vector2.ZERO) -
 	
 	var size_modifier: float = 1
 	# Modify the size of the astroid based off of the noise map
-	size_modifier *= max(abs(noise_map.noise.get_noise_2d(position.x, position.y)), 0.2) * 5
+	#size_modifier *= max(abs(noise_map.noise.get_noise_2d(position.x, position.y)), 0.2) * 5
 	# Modify the size of the asteroid based off of it's distance from the player
 	size_modifier *= 0.0001 * position.length()
 	# Cap the modifer value
@@ -69,7 +69,7 @@ func instantiate_asteroid(position: Vector2, velocity: Vector2 = Vector2.ZERO) -
 	var asteroid_instance: Asteroid = ASTEROID.instantiate()
 	
 	asteroid_instance.boundingBox = asteroid_instance.boundingBox * size_modifier
-	#asteroid_instance.boundingBox = asteroid_instance.boundingBox * 0.1 * size_modifier * size_multiplier
+	##asteroid_instance.boundingBox = asteroid_instance.boundingBox * 0.1 * size_modifier * size_multiplier
 	asteroid_instance.modulate = color_gradient.sample(position.length() / 50000)
 	asteroid_instance.position = position
 	asteroid_instance.linear_velocity = velocity
@@ -78,6 +78,7 @@ func instantiate_asteroid(position: Vector2, velocity: Vector2 = Vector2.ZERO) -
 	asteroid_instance.died.connect(_on_asteroid_died.bind(asteroid_instance))
 	asteroid_instances.append(asteroid_instance)
 	
+	add_child(asteroid_instance)
 	asteroid_added.emit()
 	
 	return asteroid_instance

@@ -13,7 +13,6 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
 	fuel_bar.max_value = player.max_fuel
 	
 	matter_bar.min_value = 0

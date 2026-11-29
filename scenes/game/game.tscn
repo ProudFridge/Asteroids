@@ -22,7 +22,6 @@
 [ext_resource type="PackedScene" uid="uid://cm2j3t3e208xc" path="res://scenes/station/station.tscn" id="24_1iff4"]
 [ext_resource type="Script" uid="uid://03j7jlyhrhqa" path="res://scenes/game/ui/info_panel/info_panel.gd" id="24_h48ew"]
 [ext_resource type="PackedScene" uid="uid://bmv82yw5f65ti" path="res://scenes/line_progress_bar/line_progress_bar.tscn" id="24_wdnak"]
-[ext_resource type="PackedScene" uid="uid://bsxxl1pr436g0" path="res://scenes/info_tablet/info_tablet.tscn" id="25_4vuph"]
 [ext_resource type="FontFile" uid="uid://d2aid6ypmqlnv" path="res://assets/fonts/arcade_ya/ARCADE_N.TTF" id="25_fty5b"]
 
 [sub_resource type="Gradient" id="Gradient_8b66f"]
@@ -423,24 +422,7 @@ text = "0"
 
 [node name="InfoPanel" type="CanvasLayer" parent="." unique_id=965628501]
 
-[node name="InfoPanel" type="Control" parent="InfoPanel" unique_id=77045099 node_paths=PackedStringArray("health_bar", "fuel_bar", "matter_bar", "integrity", "fuel", "matter")]
-layout_mode = 3
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -40.0
-offset_right = 40.0
-grow_vertical = 0
-script = ExtResource("24_h48ew")
-health_bar = NodePath("MarginContainer/InfoPanel/MarginContainer/HBoxContainer/LineBarContainer/HealthBar")
-fuel_bar = NodePath("MarginContainer/InfoPanel/MarginContainer/HBoxContainer/LineBarContainer/FuelBar")
-matter_bar = NodePath("MarginContainer/InfoPanel/MarginContainer/HBoxContainer/LineBarContainer/MatterBar")
-integrity = NodePath("MarginContainer/InfoPanel/MarginContainer/HBoxContainer/MinMaxContainer/Integrity")
-fuel = NodePath("MarginContainer/InfoPanel/MarginContainer/HBoxContainer/MinMaxContainer/Fuel")
-matter = NodePath("MarginContainer/InfoPanel/MarginContainer/HBoxContainer/MinMaxContainer/Matter")
-
-[node name="MarginContainer" type="MarginContainer" parent="InfoPanel/InfoPanel" unique_id=1376886117]
-layout_mode = 1
+[node name="InfoPanel" type="MarginContainer" parent="InfoPanel" unique_id=1376886117 node_paths=PackedStringArray("health_bar", "fuel_bar", "matter_bar", "integrity", "fuel", "matter")]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -451,60 +433,67 @@ theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
+script = ExtResource("24_h48ew")
+health_bar = NodePath("InfoPanel/MarginContainer/HBoxContainer/LineBarContainer/HealthBar")
+fuel_bar = NodePath("InfoPanel/MarginContainer/HBoxContainer/LineBarContainer/FuelBar")
+matter_bar = NodePath("InfoPanel/MarginContainer/HBoxContainer/LineBarContainer/MatterBar")
+integrity = NodePath("InfoPanel/MarginContainer/HBoxContainer/MinMaxContainer/Integrity")
+fuel = NodePath("InfoPanel/MarginContainer/HBoxContainer/MinMaxContainer/Fuel")
+matter = NodePath("InfoPanel/MarginContainer/HBoxContainer/MinMaxContainer/Matter")
 
-[node name="InfoPanel" type="PanelContainer" parent="InfoPanel/InfoPanel/MarginContainer" unique_id=1693800304]
+[node name="InfoPanel" type="PanelContainer" parent="InfoPanel/InfoPanel" unique_id=1693800304]
 layout_mode = 2
 theme = SubResource("Theme_h48ew")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="InfoPanel/InfoPanel/MarginContainer/InfoPanel" unique_id=6366772]
+[node name="VBoxContainer" type="VBoxContainer" parent="InfoPanel/InfoPanel/InfoPanel" unique_id=6366772]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="IntegrityOverlay" type="Panel" parent="InfoPanel/InfoPanel/MarginContainer/InfoPanel/VBoxContainer" unique_id=2105610760]
+[node name="IntegrityOverlay" type="Panel" parent="InfoPanel/InfoPanel/InfoPanel/VBoxContainer" unique_id=2105610760]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_2m7xh")
 
-[node name="FuelOverlay" type="Panel" parent="InfoPanel/InfoPanel/MarginContainer/InfoPanel/VBoxContainer" unique_id=182655212]
+[node name="FuelOverlay" type="Panel" parent="InfoPanel/InfoPanel/InfoPanel/VBoxContainer" unique_id=182655212]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_ohdgn")
 
-[node name="MatterOverlay" type="Panel" parent="InfoPanel/InfoPanel/MarginContainer/InfoPanel/VBoxContainer" unique_id=379065831]
+[node name="MatterOverlay" type="Panel" parent="InfoPanel/InfoPanel/InfoPanel/VBoxContainer" unique_id=379065831]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="InfoPanel/InfoPanel/MarginContainer/InfoPanel" unique_id=987844713]
+[node name="MarginContainer" type="MarginContainer" parent="InfoPanel/InfoPanel/InfoPanel" unique_id=987844713]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="InfoPanel/InfoPanel/MarginContainer/InfoPanel/MarginContainer" unique_id=1807352032]
+[node name="HBoxContainer" type="HBoxContainer" parent="InfoPanel/InfoPanel/InfoPanel/MarginContainer" unique_id=1807352032]
 layout_mode = 2
 
-[node name="LabelContainer" type="VBoxContainer" parent="InfoPanel/InfoPanel/MarginContainer/InfoPanel/MarginContainer/HBoxContainer" unique_id=394934268]
+[node name="LabelContainer" type="VBoxContainer" parent="InfoPanel/InfoPanel/InfoPanel/MarginContainer/HBoxContainer" unique_id=394934268]
 layout_mode = 2
 
-[node name="IntegrityLabel" type="Label" parent="InfoPanel/InfoPanel/MarginContainer/InfoPanel/MarginContainer/HBoxContainer/LabelContainer" unique_id=2041858865]
+[node name="IntegrityLabel" type="Label" parent="InfoPanel/InfoPanel/InfoPanel/MarginContainer/HBoxContainer/LabelContainer" unique_id=2041858865]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_colors/font_color = Color(0.47843137, 1, 0.34901962, 1)
 text = "Integrity"
 
-[node name="FuelLabel" type="Label" parent="InfoPanel/InfoPanel/MarginContainer/InfoPanel/MarginContainer/HBoxContainer/LabelContainer" unique_id=1392095599]
+[node name="FuelLabel" type="Label" parent="InfoPanel/InfoPanel/InfoPanel/MarginContainer/HBoxContainer/LabelContainer" unique_id=1392095599]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_colors/font_color = Color(0.3019608, 0.627451, 1, 1)
 text = "Fuel"
 
-[node name="MatterLabel" type="Label" parent="InfoPanel/InfoPanel/MarginContainer/InfoPanel/MarginContainer/HBoxContainer/LabelContainer" unique_id=214537391]
+[node name="MatterLabel" type="Label" parent="InfoPanel/InfoPanel/InfoPanel/MarginContainer/HBoxContainer/LabelContainer" unique_id=214537391]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_colors/font_color = Color(0.40392157, 0.40392157, 0.40392157, 1)
 text = "Matter"
 
-[node name="MinMaxContainer" type="VBoxContainer" parent="InfoPanel/InfoPanel/MarginContainer/InfoPanel/MarginContainer/HBoxContainer" unique_id=1324159669]
+[node name="MinMaxContainer" type="VBoxContainer" parent="InfoPanel/InfoPanel/InfoPanel/MarginContainer/HBoxContainer" unique_id=1324159669]
 layout_mode = 2
 
-[node name="Integrity" type="Label" parent="InfoPanel/InfoPanel/MarginContainer/InfoPanel/MarginContainer/HBoxContainer/MinMaxContainer" unique_id=711485310]
+[node name="Integrity" type="Label" parent="InfoPanel/InfoPanel/InfoPanel/MarginContainer/HBoxContainer/MinMaxContainer" unique_id=711485310]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_colors/font_color = Color(0.47843137, 1, 0.34901962, 1)
@@ -512,7 +501,7 @@ text = "100"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Fuel" type="Label" parent="InfoPanel/InfoPanel/MarginContainer/InfoPanel/MarginContainer/HBoxContainer/MinMaxContainer" unique_id=38400309]
+[node name="Fuel" type="Label" parent="InfoPanel/InfoPanel/InfoPanel/MarginContainer/HBoxContainer/MinMaxContainer" unique_id=38400309]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_colors/font_color = Color(0.3019608, 0.627451, 1, 1)
@@ -520,7 +509,7 @@ text = "200"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Matter" type="Label" parent="InfoPanel/InfoPanel/MarginContainer/InfoPanel/MarginContainer/HBoxContainer/MinMaxContainer" unique_id=1150490826]
+[node name="Matter" type="Label" parent="InfoPanel/InfoPanel/InfoPanel/MarginContainer/HBoxContainer/MinMaxContainer" unique_id=1150490826]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_colors/font_color = Color(0.40392157, 0.40392157, 0.40392157, 1)
@@ -528,30 +517,30 @@ text = "400"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="VSeparator" type="VSeparator" parent="InfoPanel/InfoPanel/MarginContainer/InfoPanel/MarginContainer/HBoxContainer" unique_id=611765884]
+[node name="VSeparator" type="VSeparator" parent="InfoPanel/InfoPanel/InfoPanel/MarginContainer/HBoxContainer" unique_id=611765884]
 layout_mode = 2
 theme_override_constants/separation = 1
 theme_override_styles/separator = SubResource("StyleBoxEmpty_fty5b")
 
-[node name="LineBarContainer" type="VBoxContainer" parent="InfoPanel/InfoPanel/MarginContainer/InfoPanel/MarginContainer/HBoxContainer" unique_id=2023936658]
+[node name="LineBarContainer" type="VBoxContainer" parent="InfoPanel/InfoPanel/InfoPanel/MarginContainer/HBoxContainer" unique_id=2023936658]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HealthBar" parent="InfoPanel/InfoPanel/MarginContainer/InfoPanel/MarginContainer/HBoxContainer/LineBarContainer" unique_id=121989251 instance=ExtResource("24_wdnak")]
+[node name="HealthBar" parent="InfoPanel/InfoPanel/InfoPanel/MarginContainer/HBoxContainer/LineBarContainer" unique_id=121989251 instance=ExtResource("24_wdnak")]
 layout_mode = 2
 size_flags_vertical = 3
 sections = 15
 line_width = 7.0
 line_color = Color(0.47999996, 1, 0.35000002, 1)
 
-[node name="FuelBar" parent="InfoPanel/InfoPanel/MarginContainer/InfoPanel/MarginContainer/HBoxContainer/LineBarContainer" unique_id=690731503 instance=ExtResource("24_wdnak")]
+[node name="FuelBar" parent="InfoPanel/InfoPanel/InfoPanel/MarginContainer/HBoxContainer/LineBarContainer" unique_id=690731503 instance=ExtResource("24_wdnak")]
 layout_mode = 2
 size_flags_vertical = 3
 sections = 15
 line_width = 7.0
 line_color = Color(0.3, 0.62666667, 1, 1)
 
-[node name="MatterBar" parent="InfoPanel/InfoPanel/MarginContainer/InfoPanel/MarginContainer/HBoxContainer/LineBarContainer" unique_id=800181296 instance=ExtResource("24_wdnak")]
+[node name="MatterBar" parent="InfoPanel/InfoPanel/InfoPanel/MarginContainer/HBoxContainer/LineBarContainer" unique_id=800181296 instance=ExtResource("24_wdnak")]
 layout_mode = 2
 size_flags_vertical = 3
 sections = 15
@@ -559,6 +548,3 @@ line_width = 7.0
 line_color = Color(0.4045111, 0.40451115, 0.4045111, 1)
 
 [node name="Station" parent="." unique_id=900675082 instance=ExtResource("24_1iff4")]
-
-[node name="InfoTablet" parent="." unique_id=795191454 instance=ExtResource("25_4vuph")]
-position = Vector2(-6252, -14)
