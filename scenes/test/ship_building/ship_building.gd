@@ -44,9 +44,6 @@ func _ready() -> void:
 	grid[Vector2(3,4)] = ShipPart.new(Color.ALICE_BLUE)
 	grid[Vector2(0,-1)] = ShipPart.new(Color.ALICE_BLUE)
 	
-	print(_go_forwards(Vector2.ZERO, Vector2.UP))
-	print(_go_left(Vector2.ZERO, Vector2.LEFT))
-	print(_go_right(Vector2(5, 0), Vector2.LEFT))
 	
 func _draw() -> void:
 	var drawing_position: Vector2 = current_grid_position * grid_size

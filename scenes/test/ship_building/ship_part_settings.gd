@@ -2,6 +2,7 @@ extends Resource
 class_name  ShipPartSetting
 
 @export var texture: Texture
+@export var collision_shape: Shape2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
