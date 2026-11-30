@@ -31,3 +31,7 @@ ship_part_settings = Array[ExtResource("3_p6147")]([SubResource("Resource_vh2gf"
 uv = PackedVector2Array(-168, -16, -80, -56, -16, 32, -144, 48)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=207043165]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=11302456]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=164379458]

@@ -25,6 +25,7 @@ var smaller_grid: Dictionary[Vector2, ShipPart] = {}
 
 ## TEMPORARY
 @onready var polygon_2d: Polygon2D = $Polygon2D
+@onready var collision_polygon_2d: CollisionPolygon2D = $Area2D/CollisionPolygon2D
 
 var pointer_direction: Vector2= Vector2.UP
 
@@ -46,7 +47,6 @@ func _ready() -> void:
 	print(_go_forwards(Vector2.ZERO, Vector2.UP))
 	print(_go_left(Vector2.ZERO, Vector2.LEFT))
 	print(_go_right(Vector2(5, 0), Vector2.LEFT))
-	print(Vector2.LEFT.angle() + PI / 2)
 	
 func _draw() -> void:
 	var drawing_position: Vector2 = current_grid_position * grid_size
@@ -108,7 +108,7 @@ func _input(event: InputEvent) -> void:
 		for i: int in poly.size():
 			poly[i] = poly[i] * grid_size + grid_size / 2
 		polygon_2d.polygon = poly
-		print(poly)
+		collision_polygon_2d.polygon = poly
 
 func _generate_collision_shape() -> PackedVector2Array:
 	print("Generating shape")
@@ -123,14 +123,12 @@ func _generate_collision_shape() -> PackedVector2Array:
 		pointer += Vector2.UP
 		print("Going up: ", pointer)
 	polygon.append(pointer)
-	
-	var original_pointer_position: Vector2 = pointer
-	
-	# IF left cell is full,go there
-	# elsif forward cell is full, go there
-	# elseif right cell is full, go there
-	# Rotate the direction 90 degrees to the right
-	while pointer == original_pointer_position:
+	pointer_direction = pointer_direction.round().rotated(-PI / 2)
+	var original_pointer_position: Vector2 = pointer.round()
+	print("original:", original_pointer_position)
+
+	while pointer.round() == original_pointer_position.round():
+		print(pointer.round() == original_pointer_position.round())
 		if grid.has(_go_left(pointer, pointer_direction)):
 			pointer = _go_left(pointer, pointer_direction)
 			pointer_direction = pointer_direction.round().rotated(PI / 2)
@@ -143,7 +141,7 @@ func _generate_collision_shape() -> PackedVector2Array:
 		print(pointer_direction)
 	polygon.append(pointer)
 	
-	while pointer != original_pointer_position:
+	while pointer.round() != original_pointer_position.round():
 	#for i: int in 200:
 		#print("Left: ", grid.has(_go_left(pointer, pointer_direction)), " ", _go_left(pointer, pointer_direction))
 		#print("Fowards: ", grid.has(_go_forwards(pointer, pointer_direction)), " ", _go_forwards(pointer, pointer_direction))
@@ -151,16 +149,22 @@ func _generate_collision_shape() -> PackedVector2Array:
 		
 		if grid.has(_go_left(pointer, pointer_direction)):
 			pointer = _go_left(pointer, pointer_direction)
+			polygon.append(pointer)
 			pointer_direction = pointer_direction.round().rotated(PI / 2)
+			
 		elif grid.has(_go_forwards(pointer, pointer_direction)):
 			pointer = _go_forwards(pointer, pointer_direction)
+			polygon.append(pointer)
+			
 		elif grid.has(_go_right(pointer, pointer_direction)):
-			print("Go right: ", _go_right(pointer, pointer_direction))
+			#print("Go right: ", _go_right(pointer, pointer_direction))
 			pointer = _go_right(pointer, pointer_direction)
+			polygon.append(pointer)
+			
 		else:
 			pointer_direction = pointer_direction.round().rotated(-PI / 2)
-		polygon.append(pointer)
-		print("Pointer: ", pointer, " Direction: ", pointer_direction)
+		
+		#print("Pointer: ", pointer, " Direction: ", pointer_direction)
 		
 	print("Finished generating shape")
 	#polygon.append(original_pointer_position)
