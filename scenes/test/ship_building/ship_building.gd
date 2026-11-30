@@ -17,6 +17,7 @@ var original_grid_size: Vector2 = grid_size
 		#grid_size_modifier = new_value
 		#grid_size *= grid_size_modifier
 @export var smaller_grid_size: Vector2 = Vector2(13, 50)
+@export var ship_part_settings: Array[ShipPartSetting] = []
 
 #var grid: Dictionary[Vector2, Color] = {}
 var grid: Dictionary[Vector2, ShipPart] = {}
@@ -45,8 +46,11 @@ func _draw() -> void:
 	
 	for coords: Vector2 in grid:
 		var ship_part: ShipPart = grid.get(coords)
+		if ship_part.ship_part_setting != null:
+			draw_texture_rect(ship_part.ship_part_setting.texture, Rect2(coords * grid_size, Vector2(ship_part.part_size.x * grid_size.x, ship_part.part_size.y * grid_size.y)), false)
+		else:
 		#draw_rect(Rect2(coords * grid_size, Vector2(grid_size.x + ship_part.part_size.x * grid_size.x, grid_size.y + ship_part.part_size.y * grid_size.y)), ship_part.color, false)
-		draw_rect(Rect2(coords * grid_size, Vector2(grid_size.x + ship_part.part_size.x * grid_size.x, grid_size.y + ship_part.part_size.y * grid_size.y)), ship_part.color, false)
+			draw_rect(Rect2(coords * grid_size, Vector2(ship_part.part_size.x * grid_size.x, ship_part.part_size.y * grid_size.y)), ship_part.color, false)
 		#for i: int in ship_part.part_size.x:
 			#print(i)
 			#for j: int in ship_part.part_size.y:
@@ -57,8 +61,9 @@ func _draw() -> void:
 		
 	if Input.is_action_pressed("left_click"):
 		if !grid.has(current_grid_position):
+			var ship_part_set: ShipPartSetting = ship_part_settings.get(randi_range(0, ship_part_settings.size() - 1))
 			#grid[current_grid_position] = ShipPart.new(Color.RED, Vector2(4, 5))
-			grid[current_grid_position] = ShipPart.new(Color.RED, Vector2(randi_range(1, 10), randi_range(1, 10)))
+			grid[current_grid_position] = ShipPart.new(Color.RED, Vector2.ONE, ship_part_set)
 			
 		if !smaller_grid.has(current_smaller_grid_position):
 			smaller_grid[current_smaller_grid_position] = ShipPart.new(Color.BLUE)
@@ -93,7 +98,7 @@ func _set_grid_size(grid_sizes: GRID_SIZES) -> void:
 	match GRID_SIZES:
 		GRID_SIZES.HALF:
 			grid_size *= 0.5
-			 
+			
 
 enum GRID_SIZES {
 	HALF

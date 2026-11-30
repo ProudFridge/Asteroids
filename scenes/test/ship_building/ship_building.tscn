@@ -2,7 +2,27 @@
 
 [ext_resource type="Script" uid="uid://fnel183058r4" path="res://scenes/test/ship_building/ship_building.gd" id="1_ckb7y"]
 [ext_resource type="Texture2D" uid="uid://m1i8316lq872" path="res://assets/sprites/ship/ship_thruster.png" id="2_vh2gf"]
+[ext_resource type="Script" uid="uid://771v362mssct" path="res://scenes/test/ship_building/ship_part_settings.gd" id="3_p6147"]
+[ext_resource type="Texture2D" uid="uid://boq2ub6vffhug" path="res://assets/sprites/tool/rocket_launcher.png" id="4_cnt4g"]
+[ext_resource type="Texture2D" uid="uid://djxrgeyfwblyu" path="res://assets/sprites/rocket.png" id="5_82dew"]
+[ext_resource type="Texture2D" uid="uid://cghimnljempuy" path="res://img.png" id="6_82dew"]
+
+[sub_resource type="Resource" id="Resource_vh2gf"]
+script = ExtResource("3_p6147")
+texture = ExtResource("4_cnt4g")
+metadata/_custom_type_script = "uid://771v362mssct"
+
+[sub_resource type="Resource" id="Resource_p6147"]
+script = ExtResource("3_p6147")
+texture = ExtResource("5_82dew")
+metadata/_custom_type_script = "uid://771v362mssct"
+
+[sub_resource type="Resource" id="Resource_cnt4g"]
+script = ExtResource("3_p6147")
+texture = ExtResource("6_82dew")
+metadata/_custom_type_script = "uid://771v362mssct"
 
 [node name="ShipBuilding" type="Node2D" unique_id=1561526999]
 script = ExtResource("1_ckb7y")
 texture = ExtResource("2_vh2gf")
+ship_part_settings = Array[ExtResource("3_p6147")]([SubResource("Resource_vh2gf"), SubResource("Resource_p6147"), SubResource("Resource_cnt4g")])
