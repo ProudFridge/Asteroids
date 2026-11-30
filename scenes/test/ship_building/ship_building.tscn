@@ -6,4 +6,3 @@
 [node name="ShipBuilding" type="Node2D" unique_id=1561526999]
 script = ExtResource("1_ckb7y")
 texture = ExtResource("2_vh2gf")
-grid_size = Vector2(50, 50)
