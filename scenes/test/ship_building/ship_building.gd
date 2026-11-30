@@ -23,6 +23,11 @@ var original_grid_size: Vector2 = grid_size
 var grid: Dictionary[Vector2, ShipPart] = {}
 var smaller_grid: Dictionary[Vector2, ShipPart] = {}
 
+## TEMPORARY
+@onready var polygon_2d: Polygon2D = $Polygon2D
+
+var pointer_direction: Vector2= Vector2.UP
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	grid[Vector2(0,0)] = ShipPart.new(Color.ALICE_BLUE)
@@ -36,7 +41,13 @@ func _ready() -> void:
 	grid[Vector2(2,3)] = ShipPart.new(Color.ALICE_BLUE)
 	grid[Vector2(3,3)] = ShipPart.new(Color.ALICE_BLUE)
 	grid[Vector2(3,4)] = ShipPart.new(Color.ALICE_BLUE)
-
+	grid[Vector2(0,-1)] = ShipPart.new(Color.ALICE_BLUE)
+	
+	print(_go_forwards(Vector2.ZERO, Vector2.UP))
+	print(_go_left(Vector2.ZERO, Vector2.LEFT))
+	print(_go_right(Vector2(5, 0), Vector2.LEFT))
+	print(Vector2.LEFT.angle() + PI / 2)
+	
 func _draw() -> void:
 	var drawing_position: Vector2 = current_grid_position * grid_size
 	
@@ -49,12 +60,7 @@ func _draw() -> void:
 		if ship_part.ship_part_setting != null:
 			draw_texture_rect(ship_part.ship_part_setting.texture, Rect2(coords * grid_size, Vector2(ship_part.part_size.x * grid_size.x, ship_part.part_size.y * grid_size.y)), false)
 		else:
-		#draw_rect(Rect2(coords * grid_size, Vector2(grid_size.x + ship_part.part_size.x * grid_size.x, grid_size.y + ship_part.part_size.y * grid_size.y)), ship_part.color, false)
 			draw_rect(Rect2(coords * grid_size, Vector2(ship_part.part_size.x * grid_size.x, ship_part.part_size.y * grid_size.y)), ship_part.color, false)
-		#for i: int in ship_part.part_size.x:
-			#print(i)
-			#for j: int in ship_part.part_size.y:
-				#draw_rect(Rect2(coords * grid_size, Vector2(grid_size.x + i * grid_size.x, grid_size.y + j * grid_size.y)), ship_part.color, false)
 	
 	for vec: Vector2 in smaller_grid:
 		draw_rect(Rect2(vec * smaller_grid_size, smaller_grid_size), smaller_grid.get(vec).color, false)
@@ -72,27 +78,14 @@ func _draw() -> void:
 		if grid.has(current_grid_position):
 			grid.erase(current_grid_position)
 
-
-#func _input(event: InputEvent) -> void:
-	#if event.is_action_pressed("decrease_grid_size"):
-		##grid_size *= 0.5
-		#grid_size_modifier *= 0.5
-		#print(grid_size)
-		#print(grid_size_modifier)
-	#
-	#if event.is_action_pressed("increase_grid_size"):
-		##grid_size *= 2
-		#grid_size_modifier *= 1.5
-		#print(grid_size)
-		#print(grid_size_modifier)
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	queue_redraw()
 	var mouse_position: Vector2 = get_local_mouse_position()
 	current_grid_position = Vector2(floor((mouse_position.x) / grid_size.x) , floor((mouse_position.y) / grid_size.y))
+	#print(current_grid_position)
 	current_smaller_grid_position = Vector2(floor((mouse_position.x) / smaller_grid_size.x) , floor((mouse_position.y) / smaller_grid_size.y))
-	pass
 
 
 func _set_grid_size(grid_sizes: GRID_SIZES) -> void:
@@ -108,52 +101,80 @@ func _check_surrounding_cells(grid_position: Vector2) -> bool:
 		return true
 	else:
 		return false
-	
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("decrease_grid_size"):
+		var poly: PackedVector2Array = _generate_collision_shape()
+		for i: int in poly.size():
+			poly[i] = poly[i] * grid_size + grid_size / 2
+		polygon_2d.polygon = poly
+		print(poly)
+
 func _generate_collision_shape() -> PackedVector2Array:
+	print("Generating shape")
 	var polygon: PackedVector2Array = []
 	
 	# Assume (0,0) is always taken
 	var pointer: Vector2 = Vector2.ZERO
+	pointer_direction = Vector2.UP
 	
 	# Start from the center and go up until the pointer hits the edge
 	while grid.has(pointer + Vector2.UP):
 		pointer += Vector2.UP
+		print("Going up: ", pointer)
 	polygon.append(pointer)
 	
-	# Store the original pointer value and find the first cell to the right
 	var original_pointer_position: Vector2 = pointer
-	pointer = _find_next_clockwise(pointer)
+	
+	# IF left cell is full,go there
+	# elsif forward cell is full, go there
+	# elseif right cell is full, go there
+	# Rotate the direction 90 degrees to the right
+	while pointer == original_pointer_position:
+		if grid.has(_go_left(pointer, pointer_direction)):
+			pointer = _go_left(pointer, pointer_direction)
+			pointer_direction = pointer_direction.round().rotated(PI / 2)
+		elif grid.has(_go_forwards(pointer, pointer_direction)):
+			pointer = _go_forwards(pointer, pointer_direction)
+		elif grid.has(_go_right(pointer, pointer_direction)):
+			pointer = _go_right(pointer, pointer_direction)
+		else:
+			pointer_direction = pointer_direction.round().rotated(-PI / 2)
+		print(pointer_direction)
 	polygon.append(pointer)
 	
-	while original_pointer_position != _find_next_clockwise(pointer):
-		pointer = +_find_next_clockwise(pointer)
+	while pointer != original_pointer_position:
+	#for i: int in 200:
+		#print("Left: ", grid.has(_go_left(pointer, pointer_direction)), " ", _go_left(pointer, pointer_direction))
+		#print("Fowards: ", grid.has(_go_forwards(pointer, pointer_direction)), " ", _go_forwards(pointer, pointer_direction))
+		#print("Right:", grid.has(_go_right(pointer, pointer_direction)), " ", _go_right(pointer, pointer_direction))
+		
+		if grid.has(_go_left(pointer, pointer_direction)):
+			pointer = _go_left(pointer, pointer_direction)
+			pointer_direction = pointer_direction.round().rotated(PI / 2)
+		elif grid.has(_go_forwards(pointer, pointer_direction)):
+			pointer = _go_forwards(pointer, pointer_direction)
+		elif grid.has(_go_right(pointer, pointer_direction)):
+			print("Go right: ", _go_right(pointer, pointer_direction))
+			pointer = _go_right(pointer, pointer_direction)
+		else:
+			pointer_direction = pointer_direction.round().rotated(-PI / 2)
 		polygon.append(pointer)
-	
+		print("Pointer: ", pointer, " Direction: ", pointer_direction)
+		
+	print("Finished generating shape")
+	#polygon.append(original_pointer_position)
 	return polygon
 
-# Traverses the cells around another cell and returns the first cell that the method meets
-# Returns the original grid_position if there's nothing around it
-# TODO: maybe add bool to etermine if its either clockwise or anticlockwise
-func _find_next_clockwise(grid_position: Vector2) -> Vector2:
-	if grid.has(grid_position + Vector2.RIGHT):
-		return grid_position + Vector2.RIGHT
-	elif grid.has(grid_position + Vector2.RIGHT + Vector2.DOWN):
-		return grid_position + Vector2.RIGHT + Vector2.DOWN
-	elif grid.has(grid_position + Vector2.DOWN):
-		return grid_position + Vector2.DOWN
-	elif grid.has(grid_position + Vector2.DOWN + Vector2.LEFT):
-		return grid_position + Vector2.DOWN + Vector2.LEFT
-	elif grid.has(grid_position + Vector2.LEFT):
-		return grid_position + Vector2.LEFT
-	elif grid.has(grid_position + Vector2.LEFT + Vector2.UP):
-		return grid_position + Vector2.LEFT + Vector2.UP
-	elif grid.has(grid_position + Vector2.UP):
-		return grid_position + Vector2.UP
-	elif grid.has(grid_position + Vector2.UP + Vector2.RIGHT):
-		return grid_position + Vector2.UP + Vector2.RIGHT
-	else:
-		return grid_position
-		
+func _go_forwards(grid_position: Vector2, direction: Vector2) -> Vector2:
+	return grid_position.round() + direction.round()
+
+func _go_left(grid_position: Vector2, direction: Vector2) -> Vector2:
+	return grid_position.round() + direction.round() + direction.round().rotated(PI / 2)
+	
+func _go_right(grid_position: Vector2, direction: Vector2) -> Vector2:
+	return grid_position.round() + direction.round() + direction.round().rotated(-PI / 2)
+
 enum GRID_SIZES {
 	HALF
 }

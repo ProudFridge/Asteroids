@@ -27,8 +27,7 @@ script = ExtResource("1_ckb7y")
 texture = ExtResource("2_vh2gf")
 ship_part_settings = Array[ExtResource("3_p6147")]([SubResource("Resource_vh2gf"), SubResource("Resource_p6147"), SubResource("Resource_cnt4g")])
 
-[node name="Button" type="Button" parent="." unique_id=431070262]
-offset_left = 13.0
-offset_top = 22.0
-offset_right = 21.0
-offset_bottom = 30.0
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=289965161]
+uv = PackedVector2Array(-168, -16, -80, -56, -16, 32, -144, 48)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=207043165]
