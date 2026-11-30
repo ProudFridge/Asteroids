@@ -60,7 +60,7 @@ func _draw() -> void:
 		draw_rect(Rect2(vec * smaller_grid_size, smaller_grid_size), smaller_grid.get(vec).color, false)
 		
 	if Input.is_action_pressed("left_click"):
-		if !grid.has(current_grid_position):
+		if !grid.has(current_grid_position) and _check_surrounding_cells(current_grid_position):
 			var ship_part_set: ShipPartSetting = ship_part_settings.get(randi_range(0, ship_part_settings.size() - 1))
 			#grid[current_grid_position] = ShipPart.new(Color.RED, Vector2(4, 5))
 			grid[current_grid_position] = ShipPart.new(Color.RED, Vector2.ONE, ship_part_set)
@@ -98,7 +98,18 @@ func _set_grid_size(grid_sizes: GRID_SIZES) -> void:
 	match GRID_SIZES:
 		GRID_SIZES.HALF:
 			grid_size *= 0.5
-			
+
+## Check if any of the surrounding cells has a part
+## Returns true if any of them do, otherwise false
+func _check_surrounding_cells(grid_position: Vector2) -> bool:
+	if grid.has(grid_position + Vector2.RIGHT) or grid.has(grid_position + Vector2.LEFT) or grid.has(grid_position + Vector2.UP) or grid.has(grid_position + Vector2.DOWN):
+		return true
+	else:
+		return false
+	
+#func _generate_collision_shape() -> PackedVector2Array:
+	
+
 
 enum GRID_SIZES {
 	HALF
