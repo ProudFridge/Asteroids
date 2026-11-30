@@ -71,7 +71,7 @@ func _draw() -> void:
 	if Input.is_action_pressed("right_click"):
 		if grid.has(current_grid_position):
 			grid.erase(current_grid_position)
-		
+
 
 #func _input(event: InputEvent) -> void:
 	#if event.is_action_pressed("decrease_grid_size"):
@@ -94,10 +94,12 @@ func _process(delta: float) -> void:
 	current_smaller_grid_position = Vector2(floor((mouse_position.x) / smaller_grid_size.x) , floor((mouse_position.y) / smaller_grid_size.y))
 	pass
 
+
 func _set_grid_size(grid_sizes: GRID_SIZES) -> void:
 	match GRID_SIZES:
 		GRID_SIZES.HALF:
 			grid_size *= 0.5
+
 
 ## Check if any of the surrounding cells has a part
 ## Returns true if any of them do, otherwise false
@@ -107,10 +109,51 @@ func _check_surrounding_cells(grid_position: Vector2) -> bool:
 	else:
 		return false
 	
-#func _generate_collision_shape() -> PackedVector2Array:
+func _generate_collision_shape() -> PackedVector2Array:
+	var polygon: PackedVector2Array = []
 	
+	# Assume (0,0) is always taken
+	var pointer: Vector2 = Vector2.ZERO
+	
+	# Start from the center and go up until the pointer hits the edge
+	while grid.has(pointer + Vector2.UP):
+		pointer += Vector2.UP
+	polygon.append(pointer)
+	
+	# Store the original pointer value and find the first cell to the right
+	var original_pointer_position: Vector2 = pointer
+	pointer = _find_next_clockwise(pointer)
+	polygon.append(pointer)
+	
+	while original_pointer_position != _find_next_clockwise(pointer):
+		pointer = +_find_next_clockwise(pointer)
+		polygon.append(pointer)
+	
+	return polygon
 
-
+# Traverses the cells around another cell and returns the first cell that the method meets
+# Returns the original grid_position if there's nothing around it
+# TODO: maybe add bool to etermine if its either clockwise or anticlockwise
+func _find_next_clockwise(grid_position: Vector2) -> Vector2:
+	if grid.has(grid_position + Vector2.RIGHT):
+		return grid_position + Vector2.RIGHT
+	elif grid.has(grid_position + Vector2.RIGHT + Vector2.DOWN):
+		return grid_position + Vector2.RIGHT + Vector2.DOWN
+	elif grid.has(grid_position + Vector2.DOWN):
+		return grid_position + Vector2.DOWN
+	elif grid.has(grid_position + Vector2.DOWN + Vector2.LEFT):
+		return grid_position + Vector2.DOWN + Vector2.LEFT
+	elif grid.has(grid_position + Vector2.LEFT):
+		return grid_position + Vector2.LEFT
+	elif grid.has(grid_position + Vector2.LEFT + Vector2.UP):
+		return grid_position + Vector2.LEFT + Vector2.UP
+	elif grid.has(grid_position + Vector2.UP):
+		return grid_position + Vector2.UP
+	elif grid.has(grid_position + Vector2.UP + Vector2.RIGHT):
+		return grid_position + Vector2.UP + Vector2.RIGHT
+	else:
+		return grid_position
+		
 enum GRID_SIZES {
 	HALF
 }
