@@ -12,11 +12,6 @@ var current_smaller_grid_position: Vector2 = Vector2.ZERO
 @export var texture: Texture
 @export var grid_size: Vector2 = Vector2(50, 50)
 var original_grid_size: Vector2 = grid_size
-#var grid_size_modifier: Vector2 = Vector2.ONE:
-	#set(new_value):
-		#grid_size_modifier = new_value
-		#grid_size *= grid_size_modifier
-@export var smaller_grid_size: Vector2 = Vector2(13, 50)
 @export var ship_part_settings: Array[ShipPartSetting] = []
 
 #var grid: Dictionary[Vector2, Color] = {}
@@ -59,9 +54,6 @@ func _draw() -> void:
 		else:
 			draw_rect(Rect2(coords * grid_size, Vector2(ship_part.part_size.x * grid_size.x, ship_part.part_size.y * grid_size.y)), ship_part.color, false)
 	
-	for vec: Vector2 in smaller_grid:
-		draw_rect(Rect2(vec * smaller_grid_size, smaller_grid_size), smaller_grid.get(vec).color, false)
-		
 	if Input.is_action_pressed("left_click"):
 		if !grid.has(current_grid_position) and _check_surrounding_cells(current_grid_position):
 			var ship_part_set: ShipPartSetting = ship_part_settings.get(randi_range(0, ship_part_settings.size() - 1))
@@ -81,8 +73,6 @@ func _process(delta: float) -> void:
 	queue_redraw()
 	var mouse_position: Vector2 = get_local_mouse_position()
 	current_grid_position = Vector2(floor((mouse_position.x) / grid_size.x) , floor((mouse_position.y) / grid_size.y))
-	#print(current_grid_position)
-	current_smaller_grid_position = Vector2(floor((mouse_position.x) / smaller_grid_size.x) , floor((mouse_position.y) / smaller_grid_size.y))
 
 
 func _set_grid_size(grid_sizes: GRID_SIZES) -> void:
@@ -139,11 +129,6 @@ func _generate_collision_shape() -> PackedVector2Array:
 	polygon.append(pointer)
 	
 	while pointer.round() != original_pointer_position.round():
-	#for i: int in 200:
-		#print("Left: ", grid.has(_go_left(pointer, pointer_direction)), " ", _go_left(pointer, pointer_direction))
-		#print("Fowards: ", grid.has(_go_forwards(pointer, pointer_direction)), " ", _go_forwards(pointer, pointer_direction))
-		#print("Right:", grid.has(_go_right(pointer, pointer_direction)), " ", _go_right(pointer, pointer_direction))
-		
 		if grid.has(_go_left(pointer, pointer_direction)):
 			pointer = _go_left(pointer, pointer_direction)
 			polygon.append(pointer)
@@ -160,11 +145,7 @@ func _generate_collision_shape() -> PackedVector2Array:
 			
 		else:
 			pointer_direction = pointer_direction.round().rotated(-PI / 2)
-		
-		#print("Pointer: ", pointer, " Direction: ", pointer_direction)
-		
 	print("Finished generating shape")
-	#polygon.append(original_pointer_position)
 	return polygon
 
 func _go_forwards(grid_position: Vector2, direction: Vector2) -> Vector2:

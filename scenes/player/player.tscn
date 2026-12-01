@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://cck50ip5pq0ff" path="res://scenes/player/matter_component/matter_component.tscn" id="5_5gtgg"]
 [ext_resource type="Texture2D" uid="uid://m1i8316lq872" path="res://assets/sprites/ship/ship_thruster.png" id="5_p47bc"]
 [ext_resource type="Script" uid="uid://ct3bs8e63pq6d" path="res://scenes/player/ship_custom.gd" id="9_h17s1"]
-[ext_resource type="PackedScene" uid="uid://be4uf3ydpccdf" path="res://scenes/test/ship_building/ship_building.tscn" id="10_h17s1"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8afob"]
 bounce = 0.2
@@ -219,5 +218,3 @@ position = Vector2(12, 2)
 color = Color(1, 0, 0, 1)
 energy = 1.62
 texture = SubResource("GradientTexture2D_uf5tr")
-
-[node name="ShipBuilding" parent="." unique_id=1561526999 instance=ExtResource("10_h17s1")]
